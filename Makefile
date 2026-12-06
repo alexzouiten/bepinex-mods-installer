@@ -4,11 +4,15 @@ COVERAGE_REPORT=test/coverage.out
 COVERAGE_REPORT_HTML=test/coverage.html
 
 .PHONY: all
-all: build
+all: build-win
 
 .PHONY: build
 build:
 	@CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o $(OUT) ./...
+
+.PHONY: build-win
+build-win:
+	@GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o $(OUT).exe ./...
 
 .PHONY: run
 run:
